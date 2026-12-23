@@ -207,7 +207,7 @@ EventStats? eventStats({
   final nBeers = beerConsumptions.length;
 
   return EventStats(
-    currentPermille: currentPermille,
+    currentPermille: max(currentPermille, 0.0),
     maxPermille: maxPermille,
     soberTimestamp: soberTimestamp,
     totalLitres: totalLitres,

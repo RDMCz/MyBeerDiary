@@ -2,11 +2,15 @@
 
 ## Changelog
 
+### verze 0.3.0 (WIP)
+
+* Uživatel si může nastavit hranici promile, při jejímž překročení bude upozorněn červeným nápisem na obrazovce dané události
+
 ### verze 0.2.2 (11.10.2026 18:52)
 
 * Po odškrtunutí odhadu ABV na základě EPM je pole pro ABV vyčištěno; vyplnit novou hodnotu je asi přívětivější než upravovat tu odhadnutou
-* Obrazovka _Statistika události_: Přidána konverze celkového objemu vypitého piva na půllitry
-* Obrazovka _Celková statistika_:
+* _Statistika události_: Přidána konverze celkového objemu vypitého piva na půllitry
+* Změny na obrazovce _Celková statistika_:
   * Přidána sekce top pivovarů
   * Přidána informace o průměrné ceně placeného piva, do které se nepočítají piva zdarma
 
@@ -21,7 +25,7 @@
 
 * Přidána možnost zálohy databáze do souboru a obnovení zálohy ze souboru, např. na novém zařízení
 * Našeptávač názvu pivovaru nyní nabízí kromě předpřipravených jmen i ta jména, která byla do databáze přidána uživatelem
-* Obrazovka _Statistika události_:
+* Změny na obrazovce _Statistika události_:
   * Karta s průměrným pivem nyní neobsahuje název pivovaru a popis piva, protože se jednalo o statistiku, která nedávala příliš velký smysl
   * Jedná-li se o probíhající událost, pak je nyní zobrazena také informace o aktuálním promile
   * Graf: snížena maximální úroveň přiblížení a mírně zvýšena citlivost pro zobrazení tooltipu

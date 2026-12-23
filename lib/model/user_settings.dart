@@ -7,18 +7,24 @@ const String _userSettingsIsMale = "isMale";
 const String _userSettingsBirthyear = "birthyear";
 const String _userSettingsHeight = "height";
 const String _userSettingsWeight = "weight";
+const String _userSettingsIsPermilleWarningEnabled = "isPermilleWarningEnabled";
+const String _userSettingsPermilleWarningValue = "permilleWarningValue";
 
 class UserSettings {
   final bool isMale;
   final int birthyear;
   final int height;
   final int weight;
+  final bool isPermilleWarningEnabled;
+  final double permilleWarningValue;
 
   const UserSettings({
     required this.isMale,
     required this.birthyear,
     required this.height,
     required this.weight,
+    required this.isPermilleWarningEnabled,
+    required this.permilleWarningValue,
   });
 
   static const UserSettings defaultUserSettings = UserSettings(
@@ -26,6 +32,8 @@ class UserSettings {
     birthyear: 2001,
     height: 184,
     weight: 70,
+    isPermilleWarningEnabled: true,
+    permilleWarningValue: 1.0,
   );
 }
 
@@ -45,6 +53,12 @@ Future<UserSettings> userSettingsGet() async {
     weight:
         prefs.getInt(_userSettingsWeight) ??
         UserSettings.defaultUserSettings.weight,
+    isPermilleWarningEnabled:
+        prefs.getBool(_userSettingsIsPermilleWarningEnabled) ??
+        UserSettings.defaultUserSettings.isPermilleWarningEnabled,
+    permilleWarningValue:
+        prefs.getDouble(_userSettingsPermilleWarningValue) ??
+        UserSettings.defaultUserSettings.permilleWarningValue,
   );
 }
 
@@ -55,6 +69,16 @@ Future<void> userSettingsSet(UserSettings userSettings) async {
   await prefs.setInt(_userSettingsBirthyear, userSettings.birthyear);
   await prefs.setInt(_userSettingsHeight, userSettings.height);
   await prefs.setInt(_userSettingsWeight, userSettings.weight);
+  
+  await prefs.setBool(
+    _userSettingsIsPermilleWarningEnabled,
+    userSettings.isPermilleWarningEnabled,
+  );
+  
+  await prefs.setDouble(
+    _userSettingsPermilleWarningValue,
+    userSettings.permilleWarningValue,
+  );
 }
 
 class UserSettingsNotifier extends ChangeNotifier {

@@ -23,6 +23,9 @@ class EventScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    const bottomBarHeight = 112.0;
+    const permilleWarningHeight = 48.0;
+
     const eventStatTextStyle = TextStyle(
       fontWeight: FontWeight.bold,
       fontSize: 18.0,
@@ -48,6 +51,11 @@ class EventScreen extends StatelessWidget {
       userSettings: userSettings,
     );
 
+    final doShowPermilleWarning =
+        userSettings.isPermilleWarningEnabled &&
+        stats != null &&
+        stats.currentPermille >= userSettings.permilleWarningValue;
+
     return Scaffold(
       appBar: AppBar(title: Text(freshEvent.toDisplayString(tag))),
       // = Body with beerConsumption card list =
@@ -66,89 +74,123 @@ class EventScreen extends StatelessWidget {
           );
         },
       ),
-      // = Bottom bar with stats and FAB =
+      // = Bottom bar with stats and FAB; also shows permille warning if necessary =
       bottomNavigationBar: BottomAppBar(
+        padding: EdgeInsets.zero,
         color: Color(0xfff4f1e7),
-        height: 112,
-        child: Row(
+        height: doShowPermilleWarning
+            ? bottomBarHeight + permilleWarningHeight
+            : bottomBarHeight,
+        child: Column(
           children: [
-            // = Stats =
-            Column(
-              spacing: 4,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SvgIconWithText(
-                  icon: SvgIcons.beer,
-                  text:
-                      "${freshEvent.totalBeers} ${beerDeclension(freshEvent.totalBeers)}",
-                  textStyle: eventStatTextStyle,
-                ),
-                SvgIconWithText(
-                  icon: SvgIcons.money,
-                  text: "${freshEvent.totalCost} Kč",
-                  textStyle: eventStatTextStyle,
-                ),
-                SvgIconWithText(
-                  icon: SvgIcons.permille,
-                  text:
-                      "${stats != null ? stats.maxPermille.toStringAsFixed(2) : 0} max. promile",
-                  textStyle: eventStatTextStyle,
-                ),
-              ],
-            ),
-            Spacer(),
-            // = FAB =
-            Padding(
-              padding: EdgeInsets.only(top: 21),
-              child: FloatingActionButton.small(
-                heroTag: "eventfab1",
-                backgroundColor: stats != null
-                    ? appColorPrimaryContainer
-                    : appColorDisabledFAB,
-                onPressed: stats == null
-                    ? null
-                    : () async {
-                        await Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => EventStatsScreen(
-                              event: freshEvent,
-                              stats: stats,
-                              beers: beers,
-                            ),
-                          ),
-                        );
-                      },
-                child: Icon(Icons.equalizer),
-              ),
-            ),
-            SizedBox(width: 20),
-            SizedBox(
-              width: 72,
-              height: 72,
-              child: FittedBox(
-                child: FloatingActionButton(
-                  heroTag: "eventfab2",
-                  onPressed: () async {
-                    final result = await showDialog(
-                      context: context,
-                      builder: (_) => BeerConsumptionDialog(
-                        eventId: freshEvent.id,
-                        beer: null,
-                        beerConsumption: null,
+            // = Permille warning =
+            if (doShowPermilleWarning)
+              Container(
+                width: double.infinity,
+                height: permilleWarningHeight,
+                color: Colors.red,
+                padding: CardListCommon.horizontalPaddingOnly,
+                child: Row(
+                  children: [
+                    Icon(Icons.warning_amber_rounded, color: Colors.white),
+                    Text(
+                      " Varování, aktuální promile: ${stats.currentPermille.toStringAsFixed(2)} ‰",
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16.0,
+                        color: Colors.white,
                       ),
-                    );
-                    if (result ?? false) {
-                      if (context.mounted) {
-                        await context.read<BeerConsumptionNotifier>().refresh();
-                      }
-                      if (context.mounted) {
-                        await context.read<EventNotifier>().refresh();
-                      }
-                    }
-                  },
-                  child: Icon(Icons.add),
+                    ),
+                  ],
                 ),
+              ),
+            // = Main bottom bar content =
+            Padding(
+              padding: EdgeInsets.symmetric(vertical: 12.0, horizontal: 16.0),
+              child: Row(
+                children: [
+                  // = Stats =
+                  Column(
+                    spacing: 4,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SvgIconWithText(
+                        icon: SvgIcons.beer,
+                        text:
+                            "${freshEvent.totalBeers} ${beerDeclension(freshEvent.totalBeers)}",
+                        textStyle: eventStatTextStyle,
+                      ),
+                      SvgIconWithText(
+                        icon: SvgIcons.money,
+                        text: "${freshEvent.totalCost} Kč",
+                        textStyle: eventStatTextStyle,
+                      ),
+                      SvgIconWithText(
+                        icon: SvgIcons.permille,
+                        text:
+                            "${stats != null ? stats.maxPermille.toStringAsFixed(2) : 0} max. promile",
+                        textStyle: eventStatTextStyle,
+                      ),
+                    ],
+                  ),
+                  Spacer(),
+                  // = FAB =
+                  Padding(
+                    padding: EdgeInsets.only(top: 21),
+                    child: FloatingActionButton.small(
+                      heroTag: "eventfab1",
+                      backgroundColor: stats != null
+                          ? appColorPrimaryContainer
+                          : appColorDisabledFAB,
+                      onPressed: stats == null
+                          ? null
+                          : () async {
+                              await Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) => EventStatsScreen(
+                                    event: freshEvent,
+                                    stats: stats,
+                                    beers: beers,
+                                  ),
+                                ),
+                              );
+                            },
+                      child: Icon(Icons.equalizer),
+                    ),
+                  ),
+                  SizedBox(width: 20),
+                  SizedBox(
+                    width: 72,
+                    height: 72,
+                    child: FittedBox(
+                      child: FloatingActionButton(
+                        heroTag: "eventfab2",
+                        onPressed: () async {
+                          final result = await showDialog(
+                            context: context,
+                            builder: (_) => BeerConsumptionDialog(
+                              eventId: freshEvent.id,
+                              beer: null,
+                              beerConsumption: null,
+                            ),
+                          );
+                          if (result ?? false) {
+                            if (context.mounted) {
+                              await context
+                                  .read<BeerConsumptionNotifier>()
+                                  .refresh();
+                            }
+                            if (context.mounted) {
+                              await context.read<EventNotifier>().refresh();
+                            }
+                          }
+                        },
+                        child: Icon(Icons.add),
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
           ],

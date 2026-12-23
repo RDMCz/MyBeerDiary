@@ -3,7 +3,9 @@
 import "package:flutter/material.dart";
 import "package:flutter/services.dart";
 import "package:my_beer_diary/common.dart";
+import "package:my_beer_diary/logic/decimal_input_formatter.dart";
 import "package:my_beer_diary/model/user_settings.dart";
+import "package:my_beer_diary/widget/form/checkbox.dart";
 
 class UserSettingsDialog extends StatefulWidget {
   const UserSettingsDialog({super.key});
@@ -14,17 +16,26 @@ class UserSettingsDialog extends StatefulWidget {
 
 class _UserSettingsDialogState extends State<UserSettingsDialog> {
   bool isMale = UserSettings.defaultUserSettings.isMale;
+
+  bool isPermilleWarningEnabled =
+      UserSettings.defaultUserSettings.isPermilleWarningEnabled;
+
   final birthyearTEC = TextEditingController();
   final heightTEC = TextEditingController();
   final weightTEC = TextEditingController();
+  final permilleWarningTEC = TextEditingController();
 
   Future<void> _init() async {
     final userSettings = await userSettingsGet();
     setState(() {
       isMale = userSettings.isMale;
+      isPermilleWarningEnabled = userSettings.isPermilleWarningEnabled;
       birthyearTEC.text = userSettings.birthyear.toString();
       heightTEC.text = userSettings.height.toString();
       weightTEC.text = userSettings.weight.toString();
+
+      permilleWarningTEC.text = userSettings.permilleWarningValue
+          .toStringAsFixed(1);
     });
   }
 
@@ -39,12 +50,13 @@ class _UserSettingsDialogState extends State<UserSettingsDialog> {
     birthyearTEC.dispose();
     heightTEC.dispose();
     weightTEC.dispose();
+    permilleWarningTEC.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    // 12.0 from DialogCommon.bodyMarginBottom feels to little here...
+    // 12.0 from DialogCommon.bodyMarginBottom feels too little here...
     const marginBottom = 15.0;
 
     return Dialog(
@@ -60,7 +72,7 @@ class _UserSettingsDialogState extends State<UserSettingsDialog> {
             Text("Nastavení uživatele", style: DialogCommon.headerStyle),
             SizedBox(height: DialogCommon.headerMarginBottom),
 
-            // = Gender =
+            // = M/F =
             SegmentedButton(
               segments: [
                 ButtonSegment(
@@ -87,7 +99,7 @@ class _UserSettingsDialogState extends State<UserSettingsDialog> {
             ),
             SizedBox(height: marginBottom),
 
-            // = Birthyear =
+            // = BirthYear =
             TextFormField(
               decoration: InputDecoration(
                 border: OutlineInputBorder(),
@@ -99,7 +111,7 @@ class _UserSettingsDialogState extends State<UserSettingsDialog> {
             ),
             SizedBox(height: marginBottom),
 
-            // = height =
+            // = Height =
             TextFormField(
               decoration: InputDecoration(
                 border: OutlineInputBorder(),
@@ -125,6 +137,44 @@ class _UserSettingsDialogState extends State<UserSettingsDialog> {
             ),
             SizedBox(height: marginBottom),
 
+            // = Other settings =
+            Row(
+              children: [
+                Expanded(
+                  child: LabeledCheckbox(
+                    isEnabled: true,
+                    label: "Upozornit při promile nad:",
+                    value: isPermilleWarningEnabled,
+                    onChanged: (bool value) {
+                      setState(() {
+                        isPermilleWarningEnabled = value;
+                      });
+                    },
+                  ),
+                ),
+                SizedBox(
+                  width: 90,
+                  child: TextFormField(
+                    decoration: InputDecoration(
+                      border: OutlineInputBorder(),
+                      labelText: "Promile",
+                      suffixText: "‰",
+                    ),
+                    controller: permilleWarningTEC,
+                    enabled: isPermilleWarningEnabled,
+                    inputFormatters: [
+                      DecimalInputFormatter(
+                        nDigitsAfterDot: 1,
+                        nDigitsBeforeDot: 1,
+                      ),
+                    ],
+                    keyboardType: TextInputType.number,
+                  ),
+                ),
+              ],
+            ),
+            SizedBox(height: marginBottom),
+
             // = Buttons =
             Row(
               mainAxisAlignment: MainAxisAlignment.end,
@@ -144,6 +194,7 @@ class _UserSettingsDialogState extends State<UserSettingsDialog> {
                     await userSettingsSet(
                       UserSettings(
                         isMale: isMale,
+                        isPermilleWarningEnabled: isPermilleWarningEnabled,
                         birthyear:
                             int.tryParse(birthyearTEC.text) ??
                             UserSettings.defaultUserSettings.birthyear,
@@ -153,6 +204,11 @@ class _UserSettingsDialogState extends State<UserSettingsDialog> {
                         weight:
                             int.tryParse(weightTEC.text) ??
                             UserSettings.defaultUserSettings.weight,
+                        permilleWarningValue:
+                            double.tryParse(permilleWarningTEC.text) ??
+                            UserSettings
+                                .defaultUserSettings
+                                .permilleWarningValue,
                       ),
                     );
                     if (context.mounted) {
