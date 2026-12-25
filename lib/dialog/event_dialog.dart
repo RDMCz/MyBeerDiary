@@ -21,8 +21,8 @@ class EventDialog extends StatefulWidget {
 }
 
 class _EventDialogState extends State<EventDialog> {
-  final nameTextEditController = TextEditingController();
-  final tagTextEditController = TextEditingController();
+  final nameTEC = TextEditingController();
+  final tagTEC = TextEditingController();
   Tag? selectedTag;
   // To detect if there were any changes in edit dialog variant
   String initialTagName = "";
@@ -32,23 +32,23 @@ class _EventDialogState extends State<EventDialog> {
     super.initState();
 
     if (widget.event != null) {
-      nameTextEditController.text = widget.event!.name;
+      nameTEC.text = widget.event!.name;
       final tagId = widget.event!.tagId;
       if (widget.tags.containsKey(tagId)) {
         selectedTag = widget.tags[tagId];
-        tagTextEditController.text = selectedTag!.name;
+        tagTEC.text = selectedTag!.name;
         initialTagName = selectedTag!.name;
       }
     }
 
-    nameTextEditController.addListener(() => setState(() {}));
-    tagTextEditController.addListener(() => setState(() {}));
+    nameTEC.addListener(() => setState(() {}));
+    tagTEC.addListener(() => setState(() {}));
   }
 
   @override
   void dispose() {
-    nameTextEditController.dispose();
-    tagTextEditController.dispose();
+    nameTEC.dispose();
+    tagTEC.dispose();
     super.dispose();
   }
 
@@ -77,8 +77,8 @@ class _EventDialogState extends State<EventDialog> {
         DropdownMenuEntry(value: tag, label: tag.name),
     ];
 
-    final nameTextTrim = nameTextEditController.text.trim();
-    final tagTextTrim = tagTextEditController.text.trim();
+    final nameTextTrim = nameTEC.text.trim();
+    final tagTextTrim = tagTEC.text.trim();
 
     final isValid = nameTextTrim.isNotEmpty || tagTextTrim.isNotEmpty;
 
@@ -108,7 +108,7 @@ class _EventDialogState extends State<EventDialog> {
                 border: OutlineInputBorder(),
                 labelText: "Název události",
               ),
-              controller: nameTextEditController,
+              controller: nameTEC,
             ),
             SizedBox(height: DialogCommon.bodyMarginBottom),
 
@@ -117,7 +117,7 @@ class _EventDialogState extends State<EventDialog> {
               expandedInsets: EdgeInsets.zero,
               enableFilter: true,
               requestFocusOnTap: true,
-              controller: tagTextEditController,
+              controller: tagTEC,
               label: Text("Tag události"),
               onSelected: (Tag? tag) {
                 setState(() {

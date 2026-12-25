@@ -1,3 +1,5 @@
+// Text form field used to input a brewery name
+
 import "package:flutter/material.dart";
 import "package:my_beer_diary/data.dart";
 import "package:my_beer_diary/model/beer.dart";
@@ -5,9 +7,9 @@ import "package:my_beer_diary/widget/svg_icon.dart";
 import "package:provider/provider.dart";
 
 class BreweryInput extends StatefulWidget {
-  final TextEditingController textEditController;
+  final TextEditingController breweryTEC;
 
-  const BreweryInput({super.key, required this.textEditController});
+  const BreweryInput({super.key, required this.breweryTEC});
 
   @override
   State<BreweryInput> createState() => _BreweryInputState();
@@ -28,7 +30,7 @@ class _BreweryInputState extends State<BreweryInput> {
     final allBreweryNames = dbBreweryNames.union(breweryNames);
 
     return Autocomplete(
-      textEditingController: widget.textEditController,
+      textEditingController: widget.breweryTEC,
       focusNode: focusNode,
       optionsBuilder: (TextEditingValue value) {
         // Ignore when input empty or 1 character long

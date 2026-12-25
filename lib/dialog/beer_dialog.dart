@@ -81,7 +81,7 @@ class _BeerDialogState extends State<BeerDialog> {
             SizedBox(height: DialogCommon.headerMarginBottom),
 
             // = Form body =
-            BreweryInput(textEditController: breweryTEC),
+            BreweryInput(breweryTEC: breweryTEC),
             SizedBox(height: DialogCommon.bodyMarginBottom),
             BeerForm(
               isEnabled: true,

@@ -16,7 +16,7 @@ class TagDialog extends StatefulWidget {
 }
 
 class _TagDialogState extends State<TagDialog> {
-  final textEditController = TextEditingController();
+  final tagTEC = TextEditingController();
 
   double hueSliderValue = 0.0;
   Color tagColor = hueToTagColor(0.0);
@@ -33,16 +33,16 @@ class _TagDialogState extends State<TagDialog> {
     super.initState();
 
     if (widget.tag != null) {
-      textEditController.text = widget.tag!.name;
+      tagTEC.text = widget.tag!.name;
       updateColorAndSlider(colorHue(hexStringToColor(widget.tag!.color)));
     }
 
-    textEditController.addListener(() => setState(() {}));
+    tagTEC.addListener(() => setState(() {}));
   }
 
   @override
   void dispose() {
-    textEditController.dispose();
+    tagTEC.dispose();
     super.dispose();
   }
 
@@ -71,7 +71,7 @@ class _TagDialogState extends State<TagDialog> {
                 border: OutlineInputBorder(),
                 labelText: "Název tagu",
               ),
-              controller: textEditController,
+              controller: tagTEC,
             ),
             SizedBox(height: DialogCommon.bodyMarginBottom),
 
@@ -110,13 +110,13 @@ class _TagDialogState extends State<TagDialog> {
 
                 // = Button :: Confirm =
                 TextButton(
-                  onPressed: textEditController.text.trim().isEmpty
+                  onPressed: tagTEC.text.trim().isEmpty
                       ? null
                       : !isEdit
                       ? () async {
                           await tagAdd(
                             Tag(
-                              name: textEditController.text.trim(),
+                              name: tagTEC.text.trim(),
                               color: colorToHexString(tagColor),
                             ),
                           );
@@ -125,7 +125,7 @@ class _TagDialogState extends State<TagDialog> {
                           }
                         }
                       : () async {
-                          final newName = textEditController.text.trim();
+                          final newName = tagTEC.text.trim();
                           final newColor = colorToHexString(tagColor);
 
                           if (newName != widget.tag!.name ||

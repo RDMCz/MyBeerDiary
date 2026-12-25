@@ -173,7 +173,7 @@ class _BeerConsumptionDialogState extends State<BeerConsumptionDialog> {
               SizedBox(height: 14.0),
 
               // = Brewery name input =
-              BreweryInput(textEditController: breweryTEC),
+              BreweryInput(breweryTEC: breweryTEC),
               SizedBox(height: DialogCommon.bodyMarginBottom),
 
               // = Beer suggestions horizontal scroll =
