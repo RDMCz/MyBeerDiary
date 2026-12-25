@@ -9,7 +9,7 @@
 ### Optimization, polish
 
 * Tag input nápověda:
-  * Příliš vysoký, když je mnoho tagů
+  * ~~Příliš vysoký, když je mnoho tagů~~
   * Nezobrazuj prázdný seznam, když je nula výsledků
 * Use ListView.builder instead of ListView in BeerConsumptionAddDialog
 * Nápověda (našeptávač) s názvy pivovarů nelze snadno schovat

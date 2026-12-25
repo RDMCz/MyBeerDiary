@@ -124,6 +124,7 @@ class _EventDialogState extends State<EventDialog> {
                   selectedTag = tag;
                 });
               },
+              menuHeight: MediaQuery.sizeOf(context).height / 3,
             ),
             SizedBox(height: DialogCommon.bodyMarginBottom / 2),
 

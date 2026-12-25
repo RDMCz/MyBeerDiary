@@ -5,6 +5,7 @@
 ### verze 0.3.0 (WIP)
 
 * Uživatel si může nastavit hranici promile, při jejímž překročení bude upozorněn červeným nápisem na obrazovce dané události
+* Našeptávač Tagů již nemůže překrýt zbytek vyskakovacího okna pro přidání/úpravu události
 
 ### verze 0.2.2 (11.10.2026 18:52)
 
