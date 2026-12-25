@@ -2,10 +2,10 @@
 
 ## Changelog
 
-### verze 0.3.0 (WIP)
+### verze 0.3.0 (25.12.2026 16:50)
 
 * Uživatel si může nastavit hranici promile, při jejímž překročení bude upozorněn červeným nápisem na obrazovce dané události
-* Našeptávač Tagů již nemůže překrýt zbytek vyskakovacího okna pro přidání/úpravu události
+* Našeptávač Tagů v okně pro přidání/úpravu události má nastavenou maximální výšku
 
 ### verze 0.2.2 (11.10.2026 18:52)
 
