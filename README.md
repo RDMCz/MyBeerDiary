@@ -1,6 +1,6 @@
 # <img alt="icon" src="./asset/icon/appicon.png" height="40" /> Můj pivní deníček
 
-[Stažení](https://github.com/RDMCz/MyBeerDiary/releases/latest)&ensp;●&ensp;[Changelog](./asset/markdown/changelog.md)&ensp;●&ensp;[TODO](./asset/markdown/todo.md)&ensp;●&ensp;[License](./LICENSE.txt)&ensp;●&ensp;[3rd party](./asset/markdown/3rdparty.md)
+[__Stáhnout__](https://github.com/RDMCz/MyBeerDiary/releases/latest)&ensp; ● &ensp;[Changelog](./asset/markdown/changelog.md)&ensp; ● &ensp;[TODO](./asset/markdown/todo.md)&ensp; ● &ensp;[License](./LICENSE.txt)&ensp; ● &ensp;[3rd party](./asset/markdown/3rdparty.md)
 
 ---
 

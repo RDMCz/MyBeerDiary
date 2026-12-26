@@ -52,7 +52,10 @@ class BeerCardMini extends StatelessWidget {
               Stack(
                 alignment: AlignmentGeometry.bottomRight,
                 children: [
-                  SvgCardIcon(icon: SvgCardIcons.beerLarge, color: beer.color),
+                  SvgCardIcon(
+                    icon: SvgCardIcons.beerDraftLarge,
+                    color: beer.color,
+                  ),
                   IgnorePointer(
                     // Checkbox checking is handled on InkWell tapping, hence the empty function here
                     child: Checkbox(value: isSelected, onChanged: (_) {}),

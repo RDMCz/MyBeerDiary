@@ -64,9 +64,9 @@ class SuffixSvgIcon extends StatelessWidget {
 // --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- --- ---
 
 enum SvgCardIcons {
-  beerSmall("_card_beer_small"),
-  beerLarge("_card_beer_large"),
-  beerCan("_card_beer_can");
+  beerDraftSmall("_card_beer_draft_small"),
+  beerDraftLarge("_card_beer_draft_large"),
+  beerCanLarge("_card_beer_can_large");
 
   final String filename;
 

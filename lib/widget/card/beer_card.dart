@@ -51,7 +51,7 @@ class BeerCard extends StatelessWidget {
                 SizedBox(
                   height: 70,
                   child: SvgCardIcon(
-                    icon: SvgCardIcons.beerLarge,
+                    icon: SvgCardIcons.beerDraftLarge,
                     color: beer.color,
                   ),
                 ),
