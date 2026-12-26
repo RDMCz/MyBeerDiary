@@ -84,8 +84,8 @@ class BeerConsumptionCard extends StatelessWidget {
                   SizedBox(
                     height: 70,
                     child: SvgCardIcon(
-                      icon: beerSizeToCardIcon(
-                        beerSize,
+                      icon: beerInfoToCardIcon(
+                        beerConsumption.litres,
                         beerConsumption.isDraft,
                       ),
                       color: beer.color,

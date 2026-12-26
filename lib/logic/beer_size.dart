@@ -33,11 +33,10 @@ SvgIcons beerSizeToIcon(BeerSize bs) => switch (bs) {
   BeerSize.custom => SvgIcons.beerSizeCustom,
 };
 
-/// Returns proper beer icon to display on BeerConsumptionCard for given BeerSize enum value and isDraft
-SvgCardIcons beerSizeToCardIcon(BeerSize beerSize, bool isDraft) =>
-    switch ((beerSize, isDraft)) {
-      (BeerSize.small, false) => SvgCardIcons.beerCanSmall,
-      (BeerSize.large, false) => SvgCardIcons.beerCanLarge,
-      (BeerSize.small, true) => SvgCardIcons.beerDraftSmall,
-      _ => SvgCardIcons.beerDraftLarge,
-    };
+/// Returns proper beer icon to display on BeerConsumptionCard for given double [d] between 0.1 and 1.0 representing litres and isDraft
+SvgCardIcons beerInfoToCardIcon(double d, bool isDraft) {
+  if (litresToDecilitres(d) <= 3) {
+    return isDraft ? SvgCardIcons.beerDraftSmall : SvgCardIcons.beerCanSmall;
+  }
+  return isDraft ? SvgCardIcons.beerDraftLarge : SvgCardIcons.beerCanLarge;
+}

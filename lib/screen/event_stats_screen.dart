@@ -30,12 +30,10 @@ class EventStatsScreen extends StatelessWidget {
     const eventStatTextStyle = TextStyle(fontSize: 16.0);
 
     // Average beer stats
-    final averageBeerSize = doubleToBeerSize(
-      stats.totalLitres / event.totalBeers,
-    );
+    final averageLitres = stats.totalLitres / event.totalBeers;
+    final averageLitresStr = averageLitres.toStringAsFixed(2);
 
-    final averageLitresStr = (stats.totalLitres / event.totalBeers)
-        .toStringAsFixed(2);
+    final averageBeerSize = doubleToBeerSize(averageLitres);
 
     final averagePriceStr = (event.totalCost ~/ event.totalBeers).toString();
     final averageEpmStr = stats.averageEPM.toStringAsFixed(2);
@@ -128,8 +126,8 @@ class EventStatsScreen extends StatelessWidget {
                       SizedBox(
                         height: 80,
                         child: SvgCardIcon(
-                          icon: beerSizeToCardIcon(
-                            averageBeerSize,
+                          icon: beerInfoToCardIcon(
+                            averageLitres,
                             averageIsDraft,
                           ),
                           color: averageColor,

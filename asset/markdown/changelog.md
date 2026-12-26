@@ -5,6 +5,7 @@
 ### verze 0.3.1 (WIP)
 
 * Malé nečepované pivo má svou vlastní ikonu
+* Ikona malého piva je nyní zobrazena i pro 1 a 2 decilitry
 
 ### verze 0.3.0 (25.12.2026 16:50)
 
