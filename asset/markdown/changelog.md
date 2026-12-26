@@ -2,7 +2,7 @@
 
 ## Changelog
 
-### verze 0.3.1 (WIP)
+### verze 0.3.1 (26.12.2026 13:02)
 
 * Malé nečepované pivo má svou vlastní ikonu
 * Ikona malého piva je nyní zobrazena i pro 1 a 2 decilitry
