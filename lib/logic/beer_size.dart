@@ -36,7 +36,8 @@ SvgIcons beerSizeToIcon(BeerSize bs) => switch (bs) {
 /// Returns proper beer icon to display on BeerConsumptionCard for given BeerSize enum value and isDraft
 SvgCardIcons beerSizeToCardIcon(BeerSize beerSize, bool isDraft) =>
     switch ((beerSize, isDraft)) {
-      (_, false) => SvgCardIcons.beerCanLarge,
+      (BeerSize.small, false) => SvgCardIcons.beerCanSmall,
+      (BeerSize.large, false) => SvgCardIcons.beerCanLarge,
       (BeerSize.small, true) => SvgCardIcons.beerDraftSmall,
       _ => SvgCardIcons.beerDraftLarge,
     };

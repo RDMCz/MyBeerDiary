@@ -4,6 +4,8 @@
 
 ### verze 0.3.1 (WIP)
 
+* Malé nečepované pivo má svou vlastní ikonu
+
 ### verze 0.3.0 (25.12.2026 16:50)
 
 * Uživatel si může nastavit hranici promile, při jejímž překročení bude upozorněn červeným nápisem na obrazovce dané události
